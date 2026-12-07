@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Esnaf web sitesi tanıtım</title>
+<style>
+@font-face{font-family:"Argentum Sans";src:url(fonts/ArgentumSans-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Argentum Sans";src:url(fonts/ArgentumSans-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Argentum Sans";src:url(fonts/ArgentumSans-800.woff2) format("woff2");font-weight:800}
+/* ZSDD: koyu lacivert #033260, lacivert #014aad, mavi #139ed5 (yalnız koyu zeminde vurgu), açık mavi #afe1fb, beyaz. Sarı/yeşil yok.
+   1080x1920; tüm yazılar ortadaki 1080x1350 alanda (y 285–1635), yanlardan en az 130 px içeride. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#033260}
+body{font-family:"Argentum Sans",sans-serif;color:#fff;position:relative}
+.abs{position:absolute}
+#bg{inset:0;background:#033260}
+#glow{left:-200px;right:-200px;bottom:-200px;height:1100px;background:radial-gradient(ellipse at 50% 100%,rgba(175,225,251,.75),rgba(175,225,251,.18) 45%,rgba(175,225,251,0) 70%)}
+.label{left:130px;width:820px;top:300px;text-align:center;font-weight:500;font-size:34px;letter-spacing:8px;color:#139ed5}
+.label i{display:block;width:90px;height:6px;background:#139ed5;margin:22px auto 0}
+.h{left:130px;width:820px;text-align:center;font-weight:800;line-height:1.12;letter-spacing:-.5px;color:#fff}
+.h span{display:inline-block;white-space:pre}
+/* arama çubuğu */
+#bar{left:130px;width:820px;top:1000px;height:130px;background:#fff;border-radius:65px;box-shadow:0 20px 50px rgba(0,0,0,.25);display:flex;align-items:center;padding:0 44px;gap:26px}
+#bar svg{flex:none}
+#typed{font-size:50px;font-weight:500;color:#033260;white-space:pre;display:flex;align-items:center}
+#typed span{display:inline-block}
+#caret{width:4px;height:56px;background:#014aad;margin-left:4px}
+/* sonuç kartı */
+#card2{left:190px;width:700px;top:880px}
+#card2in{background:#dfe8f0;border-radius:34px;padding:46px 50px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+#card2 .t{font-size:56px;font-weight:700;color:#033260;line-height:1.05}
+#card2 .tag{display:inline-block;margin-top:22px;font-size:30px;font-weight:500;color:#5d6f82;background:#c4d1dd;border-radius:30px;padding:8px 22px}
+#card2 .row{margin-top:38px;padding-top:34px;border-top:2px solid #c4d1dd;display:flex;align-items:center;gap:22px;position:relative}
+.blur{height:26px;border-radius:13px;background:#8fa1b3;filter:blur(5px)}
+#strike{position:absolute;left:70px;right:150px;top:62px;height:5px;background:#5d6f82;border-radius:3px}
+/* harita */
+#map{left:130px;top:690px;width:820px;height:600px;border-radius:36px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+#pinwrap{left:490px;top:780px;width:100px;height:140px}
+#ripple{left:470px;top:880px;width:140px;height:60px;border:6px solid #139ed5;border-radius:50%}
+#pinshadow{left:500px;top:900px;width:80px;height:22px;border-radius:50%;background:rgba(3,50,96,.35)}
+#card3{left:150px;width:780px;top:1290px}
+#card3in{background:#fff;border-radius:30px;padding:34px 40px;box-shadow:0 24px 60px rgba(0,0,0,.3);color:#033260}
+#card3 .t{font-size:46px;font-weight:700}
+#card3 .s{font-size:31px;font-weight:500;color:#014aad;margin-top:8px}
+.pills{display:flex;gap:16px;margin-top:24px}
+.pill{border:3px solid #014aad;color:#014aad;border-radius:40px;padding:10px 26px;font-size:28px;font-weight:700}
+#webpill{background:#014aad;color:#fff}
+/* telefon */
+#phone{left:275px;top:590px;width:530px;height:1030px}
+#phonein{width:100%;height:100%;background:#0a1626;border-radius:72px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 0 3px #22344d}
+#screen{position:relative;width:100%;height:100%;border-radius:56px;overflow:hidden;background:#fff;color:#033260}
+.scr{position:absolute;inset:0;background:#fff}
+.notch{position:absolute;left:50%;top:14px;width:130px;height:32px;margin-left:-65px;background:#0a1626;border-radius:20px;z-index:5}
+.sh{background:#014aad;color:#fff;font-weight:700;font-size:32px;padding:66px 30px 24px}
+.hero{background:#033260;color:#fff;padding:28px 30px 34px}
+.hero b{display:block;font-size:40px;line-height:1.08;font-weight:700}
+.hero em{display:inline-block;font-style:normal;margin-top:20px;background:#139ed5;color:#033260;font-size:24px;font-weight:700;border-radius:14px;padding:10px 18px}
+.board{margin:26px 26px 0;background:#afe1fb;border-radius:22px;padding:22px 24px}
+.board h4{font-size:28px;font-weight:800;color:#033260;margin-bottom:8px}
+.board div{display:flex;justify-content:space-between;font-size:26px;font-weight:500;padding:10px 0;border-bottom:2px dashed rgba(1,74,173,.25)}
+.board div:last-child{border:0}
+.board div b{font-weight:700;color:#014aad}
+.info{margin:22px 26px 0;border:2px solid #d5e9f6;border-radius:22px;padding:20px 24px;font-size:24px}
+.info b{display:block;font-size:26px;margin-bottom:4px}
+.cta{margin:22px 26px;background:#014aad;color:#fff;text-align:center;border-radius:18px;padding:20px;font-size:26px;font-weight:700}
+/* sohbet */
+.chat{background:#eaf5fd}
+.ch{background:#033260;color:#fff;padding:66px 26px 22px;display:flex;align-items:center;gap:18px}
+.av{width:62px;height:62px;border-radius:50%;background:#afe1fb;color:#033260;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px}
+.ch b{font-size:30px;display:block}.ch small{font-size:22px;color:#afe1fb}
+.bub{position:absolute;font-size:27px;line-height:1.38;border-radius:24px;padding:18px 22px;box-shadow:0 6px 16px rgba(3,50,96,.12);white-space:pre-line}
+.bub small{display:block;text-align:right;font-size:18px;color:#3d5f80;margin-top:4px}
+#b1{right:24px;top:240px;width:360px;background:#afe1fb;color:#033260;border-bottom-right-radius:6px;transform-origin:100% 100%}
+#b2{left:24px;top:560px;width:340px;background:#fff;color:#033260;border-bottom-left-radius:6px;transform-origin:0 100%}
+/* emlak/catering kartları */
+.lst{margin:22px 26px 0;border:2px solid #d5e9f6;border-radius:22px;overflow:hidden}
+.lst .img{height:150px;background:linear-gradient(#afe1fb,#d6effc);display:flex;align-items:flex-end;justify-content:center}
+.lst .tx{padding:16px 20px;font-size:24px}
+.lst .tx b{display:block;font-size:30px;color:#014aad}
+/* fiyat */
+#price{left:130px;width:820px;top:400px;text-align:center;color:#033260}
+#price .big{font-size:176px;font-weight:800;line-height:1;letter-spacing:-4px;white-space:nowrap}
+#price .sub{font-size:52px;font-weight:700;color:#014aad;margin-top:20px}
+.step{left:170px;width:740px;height:120px;display:flex;align-items:center;gap:34px;color:#033260}
+.num{flex:none;width:104px;height:104px;border-radius:50%;background:#033260;color:#fff;font-size:52px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step .tx{font-size:46px;font-weight:700;line-height:1.1}
+.step .tx span{display:block;font-size:44px;color:#014aad;font-weight:800}
+#line{left:220px;top:940px;width:6px;height:170px;background:#033260;transform-origin:50% 0}
+#nopay{left:130px;width:820px;top:1380px;text-align:center;font-size:38px;font-weight:500;color:#014aad}
+#nopay b{color:#033260}
+/* kapanış */
+#gec{color:#139ed5;display:inline-block;transform-origin:50% 60%}
+#fwd{left:130px;width:820px;top:1100px;text-align:center;font-size:48px;font-weight:500;line-height:1.25}
+#ask{left:130px;width:820px;top:1290px;text-align:center;font-size:36px;font-weight:500;color:#afe1fb}
+#sig{left:130px;width:820px;top:1560px;text-align:center;font-size:28px;font-weight:500;letter-spacing:5px;color:#afe1fb}
+
+/* Sahne 2b: çözüm (inşa + anahtar teslim) */
+#brow{left:130px;top:830px;width:820px;height:760px;background:#fff;border-radius:34px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;color:#033260}
+#brow .bar{height:92px;background:#e3f2fc;display:flex;align-items:center;gap:14px;padding:0 28px}
+#brow .dot{width:20px;height:20px;border-radius:50%;background:#9cc5e0}
+#brow .url{flex:1;height:54px;margin-left:14px;background:#fff;border-radius:27px;display:flex;align-items:center;padding:0 24px;font-size:28px;font-weight:500;color:#014aad;white-space:pre}
+#brow .url span{display:inline-block}
+#brow .sh2{background:#014aad;color:#fff;font-weight:700;font-size:34px;padding:26px 34px}
+#brow .hero2{background:#033260;color:#fff;padding:34px 34px 38px}
+#brow .hero2 b{display:block;font-size:46px;line-height:1.1;font-weight:700}
+#brow .hero2 em{display:inline-block;font-style:normal;margin-top:24px;background:#139ed5;color:#033260;font-size:27px;font-weight:700;border-radius:16px;padding:12px 22px}
+#brow .board2{margin:28px 34px 0;background:#afe1fb;border-radius:24px;padding:22px 28px}
+#brow .board2 div{display:flex;justify-content:space-between;font-size:30px;font-weight:500;padding:11px 0;border-bottom:2px dashed rgba(1,74,173,.25)}
+#brow .board2 div:last-child{border:0}
+#brow .board2 div b{font-weight:700;color:#014aad}
+#live{left:640px;top:850px;background:#139ed5;color:#033260;font-size:30px;font-weight:800;letter-spacing:2px;border-radius:40px;padding:14px 30px;display:flex;align-items:center;gap:14px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+#live i{width:16px;height:16px;border-radius:50%;background:#033260;display:block}
+#building{left:130px;top:772px;width:820px;text-align:center;font-size:30px;font-weight:500;letter-spacing:6px;color:#afe1fb}
+#keyw{left:640px;top:690px;width:300px;height:150px;transform-origin:20% 50%}
+#ring{left:130px;top:830px;width:820px;height:760px;border:8px solid #139ed5;border-radius:34px}
+.em{color:#139ed5}
+/* Kapanış: logolu iletişim sayfası */
+#ecLogo{left:330px;top:300px;width:420px;height:418px;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#ecTag{left:130px;width:820px;top:790px;text-align:center;font-size:50px;font-weight:700;line-height:1.2;color:#fff}
+#ecBtn{left:240px;width:600px;top:1100px;height:112px;border-radius:56px;background:#139ed5;color:#033260;font-size:44px;font-weight:800;letter-spacing:1px;display:flex;align-items:center;justify-content:center;gap:18px}
+#ecNum{left:130px;width:820px;top:1248px;text-align:center;font-size:92px;font-weight:800;letter-spacing:1px;color:#fff}
+#ecSig{left:130px;width:820px;top:1560px;text-align:center;font-size:28px;font-weight:500;letter-spacing:5px;color:#afe1fb}
+
+/* ===== 16:9 yerleşim (1920x1080): metin solda, görsel sağda; ortalı sahneler: soru, fiyat, çağrı ===== */
+html,body{width:1920px!important;height:1080px!important}
+#glow{left:-200px!important;right:-200px!important;bottom:-300px!important;height:800px!important}
+#label{left:0!important;width:1920px!important;top:58px!important}
+.label i{margin-top:16px!important}
+/* Sahne 1 */
+#h1z{left:0!important;width:1920px!important;top:150px!important;height:620px!important}
+#h1{width:1560px!important;font-size:128px!important}
+#bar{left:460px!important;width:1000px!important;top:790px!important}
+/* Sahne 2 */
+#h2{left:120px!important;width:820px!important;top:340px!important;font-size:88px!important;text-align:left!important}
+#card2{left:1020px!important;width:740px!important;top:330px!important}
+/* Sahne 2b */
+#n1,#n2{left:120px!important;width:820px!important;top:290px!important;font-size:84px!important;text-align:left!important}
+#building{left:980px!important;width:820px!important;top:150px!important}
+#brow{left:980px!important;top:210px!important;height:700px!important}
+#ring{left:980px!important;top:210px!important;height:700px!important}
+#live{left:1490px!important;top:230px!important}
+#keyw{left:1490px!important;top:70px!important}
+/* Sahne 3 */
+#h3{left:120px!important;width:820px!important;top:330px!important;font-size:76px!important;text-align:left!important}
+#map{left:980px!important;top:140px!important}
+#pinwrap{left:1340px!important;top:230px!important}
+#ripple{left:1320px!important;top:330px!important}
+#pinshadow{left:1350px!important;top:350px!important}
+#card3{left:1000px!important;top:745px!important}
+/* Sahne 4-6 */
+#h4,#h5{left:120px!important;width:820px!important;top:340px!important;font-size:72px!important;text-align:left!important}
+#w1,#w2,#w3{left:120px!important;width:860px!important;top:330px!important;font-size:92px!important;text-align:left!important}
+#h6s{left:120px!important;width:860px!important;top:460px!important;font-size:50px!important;text-align:left!important}
+#phone{zoom:.84;left:1470px!important;top:120px!important}
+/* Sahne 7 */
+#price{left:100px!important;width:860px!important;top:290px!important}
+#price .big{font-size:200px!important}
+#st1{left:1050px!important;top:300px!important}
+#st2{left:1050px!important;top:580px!important}
+#line{left:1099px!important;top:410px!important}
+#nopay{left:0!important;width:1920px!important;top:870px!important}
+/* Sahne 8 */
+#h8{left:160px!important;width:1600px!important;top:200px!important;font-size:104px!important}
+#fwd{left:360px!important;width:1200px!important;top:620px!important;font-size:50px!important}
+#ask{left:360px!important;width:1200px!important;top:790px!important;font-size:38px!important}
+#sig{left:0!important;width:1920px!important;top:950px!important}
+/* Kapanış */
+#ecLogo{left:200px!important;top:330px!important}
+#ecTag{left:760px!important;width:960px!important;top:300px!important;font-size:58px!important;text-align:left!important}
+#ecBtn{left:760px!important;top:590px!important}
+#ecNum{left:760px!important;width:960px!important;top:740px!important;font-size:104px!important;text-align:left!important}
+#ecSig{left:0!important;width:1920px!important;top:960px!important}
+</style>
+</head>
+<body>
+<div id="bg" class="abs"></div>
+<div id="glow" class="abs"></div>
+
+<!-- Sahne 1–3 etiketi -->
+<div id="label" class="abs label">ESNAF WEB SİTESİ<i></i></div>
+
+<!-- Sahne 1 -->
+<div id="h1z" class="abs" style="left:0;width:1080px;top:560px;height:560px;display:flex;align-items:center;justify-content:center"><div id="h1" class="h" style="position:static;font-size:104px;line-height:1.08">Müşteriniz sizi <span style="color:#139ed5">Google'da</span> bulabiliyor mu?</div></div>
+<div id="flash" class="abs" style="inset:0;background:#afe1fb;opacity:0"></div>
+<div id="bar" class="abs">
+  <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#014aad" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+  <div id="typed"><i id="caret"></i></div>
+</div>
+
+<!-- Sahne 2 -->
+<div id="h2" class="abs h" style="top:420px;font-size:92px"></div>
+<div id="card2" class="abs"><div id="card2sh"><div id="card2in">
+  <div class="t">Defne Lokantası</div>
+  <div class="tag">Web sitesi yok</div>
+  <div class="row">
+    <svg width="46" height="46" viewBox="0 0 24 24" fill="#8fa1b3"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    <div style="flex:1;display:grid;gap:18px"><div class="blur" style="width:78%"></div><div class="blur" style="width:56%"></div></div>
+    <i id="strike"></i>
+  </div>
+</div></div></div>
+
+<!-- Sahne 2b: Çözüm -->
+<div id="n1" class="abs h" style="top:400px;font-size:80px"></div>
+<div id="n2" class="abs h" style="top:400px;font-size:80px"></div>
+<div id="building" class="abs">İNŞA EDİLİYOR…</div>
+<div id="brow" class="abs">
+  <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url" id="urlt"></div></div>
+  <div id="bs1" class="sh2">Defne Lokantası</div>
+  <div id="bs2" class="hero2"><b>Her sabah taze pişen tencere yemekleri</b><em>WhatsApp'tan sipariş</em></div>
+  <div id="bs3" class="board2"><div><span>Mercimek çorbası</span><b>110 TL</b></div><div><span>Kuru fasulye</span><b>220 TL</b></div><div><span>Tavuk sote</span><b>250 TL</b></div></div>
+</div>
+<div id="ring" class="abs"></div>
+<div id="live" class="abs"><i></i>YAYINDA</div>
+<div id="keyw" class="abs"><svg width="300" height="150" viewBox="0 0 300 150" fill="none"><circle cx="64" cy="75" r="46" stroke="#fff" stroke-width="20" fill="none"/><circle cx="64" cy="75" r="12" fill="#139ed5"/><path d="M110 75H284" stroke="#fff" stroke-width="22" stroke-linecap="round"/><path d="M220 75v40M256 75v28" stroke="#fff" stroke-width="22" stroke-linecap="round"/></svg></div>
+
+<!-- Sahne 3 -->
+<div id="h3" class="abs h" style="top:400px;font-size:78px"></div>
+<div id="map" class="abs">
+  <svg width="820" height="600" viewBox="0 0 820 600">
+    <rect width="820" height="600" fill="#d6effc"/>
+    <g fill="#afe1fb">
+      <rect x="30" y="30" width="200" height="140" rx="14"/><rect x="290" y="30" width="230" height="140" rx="14"/><rect x="580" y="30" width="210" height="140" rx="14"/>
+      <rect x="30" y="240" width="200" height="130" rx="14"/><rect x="580" y="240" width="210" height="130" rx="14"/>
+      <rect x="30" y="440" width="200" height="130" rx="14"/><rect x="290" y="440" width="230" height="130" rx="14"/><rect x="580" y="440" width="210" height="130" rx="14"/>
+    </g>
+    <rect x="290" y="240" width="230" height="130" rx="14" fill="#ffffff"/>
+    <g stroke="#ffffff" stroke-width="34" fill="none"><path d="M0 205H820M0 405H820M260 0V600M550 0V600"/></g>
+    <path d="M0 520C200 470 420 560 820 300" stroke="#014aad" stroke-width="14" fill="none" stroke-linecap="round" opacity=".55"/>
+    <g stroke="#014aad" stroke-width="3" opacity=".25"><path d="M0 205H820M0 405H820M260 0V600M550 0V600"/></g>
+  </svg>
+</div>
+<div id="pinshadow" class="abs"></div>
+<div id="ripple" class="abs"></div>
+<div id="pinwrap" class="abs"><div id="pin">
+  <svg width="100" height="140" viewBox="0 0 100 140"><path d="M50 0C22 0 0 22 0 50c0 36 50 90 50 90s50-54 50-90C100 22 78 0 50 0z" fill="#139ed5"/><circle cx="50" cy="48" r="20" fill="#fff"/></svg>
+</div></div>
+<div id="card3" class="abs"><div id="card3in">
+  <div class="t">Defne Lokantası</div>
+  <div class="s">Açık · 17:00'de kapanıyor</div>
+  <div class="pills"><span class="pill">Yol tarifi</span><span class="pill" id="webpill">Web sitesi</span><span class="pill">Menü</span></div>
+</div></div>
+
+<!-- Sahne 4–6 başlıkları -->
+<div id="h4" class="abs h" style="top:320px;font-size:66px"></div>
+<div id="h5" class="abs h" style="top:320px;font-size:66px"></div>
+<div id="w1" class="abs h" style="top:300px;font-size:96px">Lokanta</div>
+<div id="w2" class="abs h" style="top:300px;font-size:96px">Oto yıkama</div>
+<div id="w3" class="abs h" style="top:300px;font-size:96px">Kuru temizleme</div>
+<div id="h6s" class="abs h" style="top:436px;font-size:50px;font-weight:700;color:#afe1fb">5 günde hazır.</div>
+
+<!-- Telefon -->
+<div id="phone" class="abs"><div id="phonein"><div id="screen">
+  <div class="notch"></div>
+  <!-- lokanta -->
+  <div id="s_lok" class="scr"><div id="lokscroll">
+    <div class="sh">Defne Lokantası</div>
+    <div class="hero"><b>Her sabah taze pişen tencere yemekleri</b><em>WhatsApp'tan sipariş</em></div>
+    <div class="board"><h4>Bugün</h4>
+      <div><span>Mercimek çorbası</span><b>110 TL</b></div><div><span>Kuru fasulye</span><b>220 TL</b></div>
+      <div><span>Tavuk sote</span><b>250 TL</b></div><div><span>Pirinç pilavı</span><b>90 TL</b></div></div>
+    <div class="info"><b>Çalışma saatleri</b>Pzt–Cmt · 11:00–17:00</div>
+    <div class="info"><b>Adres</b>Çınaraltı Mah. · Yol tarifi al</div>
+    <div class="cta">WhatsApp'tan sipariş verin</div>
+  </div></div>
+  <!-- sohbet -->
+  <div id="s_chat" class="scr chat">
+    <div class="ch"><div class="av">D</div><div><b>Defne Lokantası</b><small>çevrimiçi</small></div></div>
+    <div id="b1" class="bub">Merhaba, paket sipariş:
+2 × Kuru fasulye
+2 × Pirinç pilavı
+<b>Toplam: 620 TL</b><small>12:14</small></div>
+    <div id="b2" class="bub">Aldık, 25 dakikada kapınızda.<small>12:15</small></div>
+  </div>
+  <!-- lokanta kısa -->
+  <div id="s_lok2" class="scr">
+    <div class="sh">Defne Lokantası</div>
+    <div class="hero"><b>Her sabah taze pişen tencere yemekleri</b><em>WhatsApp'tan sipariş</em></div>
+    <div class="board"><h4>Bugün</h4><div><span>Mercimek çorbası</span><b>110 TL</b></div><div><span>Kuru fasulye</span><b>220 TL</b></div><div><span>Tavuk sote</span><b>250 TL</b></div></div>
+  </div>
+  <!-- oto yıkama -->
+  <div id="s_oto" class="scr">
+    <div class="sh">Parlak Oto Yıkama</div>
+    <div class="hero"><b>Aracınız 45 dakikada pırıl pırıl</b><em>WhatsApp'tan randevu</em></div>
+    <div class="board"><h4>Fiyatlar</h4><div><span>İç-dış yıkama</span><b>350 TL</b></div><div><span>Detaylı temizlik</span><b>900 TL</b></div><div><span>Motor yıkama</span><b>250 TL</b></div></div>
+    <div class="info"><b>Bugün boş saatler</b>14:00 · 16:30 · 18:00</div>
+  </div>
+  <!-- kuru temizleme -->
+  <div id="s_kuru" class="scr">
+    <div class="sh">Beyaz Kuru Temizleme</div>
+    <div class="hero"><b>Kapınızdan alıp ütülü teslim ediyoruz</b><em>WhatsApp'tan alım isteyin</em></div>
+    <div class="board"><h4>Fiyatlar</h4><div><span>Takım elbise</span><b>250 TL</b></div><div><span>Gömlek</span><b>80 TL</b></div><div><span>Mont</span><b>300 TL</b></div></div>
+    <div class="info"><b>Teslim</b>2 iş günü içinde</div>
+  </div>
+</div></div></div>
+
+<!-- Sahne 7 -->
+<div id="price" class="abs"><div class="big">6.000 TL</div><div class="sub">Tek seferlik. Aylık ücret yok.</div></div>
+<div id="line" class="abs"></div>
+<div id="st1" class="abs step" style="top:830px"><div class="num">1</div><div class="tx">Taslağı beğenince<span>3.000 TL</span></div></div>
+<div id="st2" class="abs step" style="top:1110px"><div class="num">2</div><div class="tx">Site yayına girince<span>3.000 TL</span></div></div>
+<div id="nopay" class="abs">Taslağı beğenmezseniz <b>hiçbir şey ödemezsiniz.</b></div>
+
+<!-- Sahne 8 -->
+<div id="h8" class="abs h" style="top:500px;font-size:96px"></div>
+<div id="fwd" class="abs">Tanıdığınız bir esnaf varsa<br>bu mesajı ona iletin.</div>
+<div id="ask" class="abs">Bilgi için bu mesaja yanıt verin.</div>
+<div id="sig" class="abs">ZİHNİ SELVİ · DİJİTAL DANIŞMANLIK</div>
+
+<!-- Kapanış: logolu iletişim sayfası -->
+<img id="ecLogo" class="abs" src="zsdd-logo.png" alt="Zihni Selvi Dijital Danışmanlık">
+<div id="ecTag" class="abs">Web sitenizi <span class="em">sıfırdan inşa edip</span> anahtar teslimi olarak yayına açıyoruz.</div>
+<div id="ecBtn" class="abs"><svg width="48" height="48" viewBox="0 0 24 24" fill="#033260"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .2-3.3-.7-2.8-1.2-4.6-4.1-4.7-4.3-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>WhatsApp'tan yazın</div>
+<div id="ecNum" class="abs">0533 221 89 61</div>
+<div id="ecSig" class="abs">ZİHNİ SELVİ · DİJİTAL DANIŞMANLIK</div>
+
+<script>
+{
+const D = 6.6, E = 4.6, C = 7.6, T = 30 + D + E, anims = []; let ABS = false;
+const S = t => ABS ? t : (t <= C ? t : t + D);
+const $ = id => document.getElementById(id);
+const EASE = 'cubic-bezier(.2,.8,.2,1)';
+function track(el, frames, ease) {
+  // frames: [[t, props], ...] artan t; uçlar tutulur
+  const kf = [{ offset: 0, ...frames[0][1] }];
+  for (const [t, p] of frames) kf.push({ offset: Math.min(Math.max(S(t) / T, 0), 1), ...p, easing: p.easing || ease || EASE });
+  kf.push({ offset: 1, ...frames[frames.length - 1][1] });
+  kf.forEach(k => { if (k.offset === 1) delete k.easing; });
+  const a = el.animate(kf, { duration: T * 1000, fill: 'both' }); a.pause(); anims.push(a); return a;
+}
+function show(el, t0, t1, o = {}) {
+  const i = o.i ?? .45, u = o.u ?? .35;
+  const from = o.from ?? 'translateY(40px) scale(1)', to = o.to ?? 'translateY(0px) scale(1)', out = o.out ?? to;
+  const f = [[t0, { opacity: 0, transform: from }], [t0 + i, { opacity: 1, transform: to }]];
+  if (t1 < T) { f.push([t1 - u, { opacity: 1, transform: to, easing: 'ease-in' }]); f.push([t1, { opacity: 0, transform: out }]); }
+  return track(el, f);
+}
+function words(el, text, t0, step, t1, o = {}) {
+  text.split(' ').forEach((w, k, arr) => {
+    const s = document.createElement('span');
+    if (o.special && w === o.special) { const inner = document.createElement('span'); inner.id = o.specialId; inner.textContent = w; s.appendChild(inner); }
+    else s.textContent = w + (k < arr.length - 1 ? ' ' : '');
+    el.appendChild(s);
+    show(s, t0 + k * step, t1, { from: 'translateY(30px) scale(1)', i: .35, u: .3 });
+  });
+}
+
+// ---- Arka plan ve ışık
+track($('bg'), [[0,{backgroundColor:'#033260'}],[7.45,{backgroundColor:'#033260'}],[7.6001,{backgroundColor:'#033260'}],[7.85,{backgroundColor:'#014aad'}],[11.4,{backgroundColor:'#014aad'}],[11.8,{backgroundColor:'#033260'}],[21.9,{backgroundColor:'#033260'}],[22.3,{backgroundColor:'#afe1fb'}],[26.4,{backgroundColor:'#afe1fb'}],[26.8,{backgroundColor:'#014aad'}],[30.0,{backgroundColor:'#014aad'}],[30.5,{backgroundColor:'#033260'}]], 'ease-in-out');
+track($('glow'), [[0,{opacity:0,transform:'translateY(300px)'}],[2,{opacity:.55,transform:'translateY(80px)'}],[14,{opacity:.65,transform:'translateY(40px)'}],[22,{opacity:.5,transform:'translateY(60px)'}],[22.3,{opacity:0,transform:'translateY(60px)'}],[26.6,{opacity:0,transform:'translateY(260px)'}],[29,{opacity:.95,transform:'translateY(-40px)'}],[30.0,{opacity:.95,transform:'translateY(-40px)'}],[30.5,{opacity:.5,transform:'translateY(70px)'}]], 'ease-in-out');
+show($('label'), 2.8, 11.4, { from: 'translateY(-20px) scale(1)' });
+
+// ---- Sahne 1: 0–4
+track($('h1z'), [[0,{opacity:0,transform:'scale(.06)',filter:'blur(14px)'}],[.15,{opacity:1,transform:'scale(.2)',filter:'blur(8px)',easing:'cubic-bezier(.15,.9,.25,1)'}],[.8,{opacity:1,transform:'scale(1.07)',filter:'blur(0px)',easing:'ease-out'}],[1.0,{opacity:1,transform:'scale(1)',filter:'blur(0px)',easing:'linear'}],[2.2,{opacity:1,transform:'scale(1.12)',filter:'blur(0px)',easing:'cubic-bezier(.6,0,.9,.4)'}],[2.75,{opacity:0,transform:'scale(9)',filter:'blur(6px)'}]]);
+track($('flash'), [[2.6,{opacity:0}],[2.78,{opacity:.35,easing:'ease-out'}],[3.1,{opacity:0}]]);
+show($('bar'), 2.75, 4.4, { from: 'translateY(140px) scale(.9)', i: .4 });
+const q = 'yakınımdaki lokanta', typed = $('typed'), caret = $('caret');
+[...q].forEach((c, k) => { const s = document.createElement('span'); s.textContent = c; typed.insertBefore(s, caret); show(s, 3.0 + k * .05, 4.4, { i: .02, u: .3, from: 'translateY(0px) scale(1)' }); });
+const blink = []; for (let t = 2.9; t < 4.4; t += .5) blink.push([t, { opacity: 1, easing: 'steps(1,end)' }], [t + .25, { opacity: 0, easing: 'steps(1,end)' }]);
+track(caret, blink);
+
+// ---- Sahne 2: 4–7.5
+words($('h2'), 'Bulamıyorsa… rakibinize gidiyor.', 4.6, .16, 7.6);
+show($('card2'), 4.5, 7.6, { from: 'translateY(60px) scale(.92)' });
+track($('card2sh'), [[5.4,{transform:'translateX(0px) rotate(0deg)',filter:'saturate(1) brightness(1)'}],[5.5,{transform:'translateX(-22px) rotate(-1deg)'}],[5.6,{transform:'translateX(20px) rotate(1deg)'}],[5.7,{transform:'translateX(-14px) rotate(-.5deg)'}],[5.8,{transform:'translateX(10px) rotate(.3deg)'}],[5.9,{transform:'translateX(0px) rotate(0deg)',filter:'saturate(1) brightness(1)'}],[6.5,{transform:'translateX(0px) rotate(-2deg)',filter:'saturate(.4) brightness(.8)'}]]);
+track($('strike'), [[4.9,{transform:'scaleX(0)',transformOrigin:'0 50%'}],[5.3,{transform:'scaleX(1)',transformOrigin:'0 50%'}]]);
+
+// ---- Sahne 3: 7.5–11.5
+words($('h3'), "Google Haritalar'da doğru adres, saat ve yol tarifi.", 7.7, .1, 11.5);
+show($('map'), 7.7, 11.5, { from: 'translateY(80px) scale(.94)', u: .3 });
+show($('pinwrap'), 8.2, 11.5, { i: .05, from: 'translateY(0px) scale(1)' });
+track($('pin'), [[8.2,{transform:'translateY(-520px)'}],[8.7,{transform:'translateY(0px)',easing:'ease-out'}],[8.85,{transform:'translateY(-40px)',easing:'ease-in'}],[9.0,{transform:'translateY(0px)',easing:'ease-out'}],[9.1,{transform:'translateY(-10px)',easing:'ease-in'}],[9.2,{transform:'translateY(0px)'}]], 'ease-in');
+show($('pinshadow'), 8.6, 11.5, { i: .2, from: 'translateY(0px) scale(.3)' });
+track($('ripple'), [[8.7,{opacity:0,transform:'scale(.3)'}],[8.75,{opacity:1,transform:'scale(.4)'}],[9.6,{opacity:0,transform:'scale(1.8)'}],[9.7,{opacity:0,transform:'scale(.3)'}],[9.75,{opacity:.9,transform:'scale(.4)'}],[10.6,{opacity:0,transform:'scale(1.8)'}]], 'ease-out');
+show($('card3'), 9.2, 11.5, { from: 'translateY(80px) scale(.95)', u: .3 });
+track($('webpill'), [[10.6,{transform:'scale(1)',boxShadow:'0 0 0 0 rgba(1,74,173,0)'}],[10.9,{transform:'scale(1.12)',boxShadow:'0 0 0 14px rgba(1,74,173,.25)'}],[11.1,{transform:'scale(.94)',boxShadow:'0 0 0 4px rgba(1,74,173,.2)'}],[11.25,{transform:'scale(1)',boxShadow:'0 0 0 0 rgba(1,74,173,0)'}]]);
+
+// ---- Telefon: 11.5–22
+show($('phone'), 11.55, 22.1, { from: 'translateY(260px) scale(.9)', out: 'translateY(-60px) scale(.6)', i: .6, u: .4 });
+words($('h4'), 'Telefonda düzgün açılan kendi siteniz.', 11.8, .12, 15.0);
+track($('lokscroll'), [[12.6,{transform:'translateY(0px)'}],[14.8,{transform:'translateY(-250px)'}]], 'ease-in-out');
+show($('s_lok'), 0, 15.0, { i: 0, u: .25, from: 'translateX(0px) scale(1)', to: 'translateX(0px) scale(1)', out: 'translateX(-60px) scale(1)' });
+
+// ---- Sahne 5: 15–18.5
+words($('h5'), "Sipariş doğrudan WhatsApp'ınıza geliyor.", 15.1, .12, 18.5);
+show($('s_chat'), 14.8, 18.5, { i: .3, u: .2, from: 'translateX(80px) scale(1)', to: 'translateX(0px) scale(1)' });
+show($('b1'), 15.6, 18.5, { i: .35, from: 'translateY(20px) scale(.4)', u: .1 });
+show($('b2'), 16.9, 18.5, { i: .35, from: 'translateY(20px) scale(.4)', u: .1 });
+
+// ---- Sahne 6: 18.5–22
+const wopt = { i: .35, u: .25, from: 'translateY(70px) scale(.9)', out: 'translateY(-70px) scale(.9)' };
+show($('w1'), 18.6, 19.75, wopt); show($('w2'), 19.75, 20.9, wopt); show($('w3'), 20.9, 22.0, { ...wopt, out: 'translateY(0px) scale(1)' });
+show($('h6s'), 18.9, 22.0, { from: 'translateY(20px) scale(1)' });
+const sl = (el, a, b, last) => show(el, a, b, { i: .3, u: .25, from: 'translateX(100%) scale(1)', to: 'translateX(0%) scale(1)', out: 'translateX(-100%) scale(1)' });
+sl($('s_lok2'), 18.3, 19.85); sl($('s_oto'), 19.65, 21.0);
+show($('s_kuru'), 20.8, 22.1, { i: .3, u: .1, from: 'translateX(100%) scale(1)', to: 'translateX(0%) scale(1)' });
+
+// ---- Sahne 7: 22–26.5 (açık mavi zemin)
+show($('price'), 22.35, 26.5, { from: 'translateY(30px) scale(.82)', i: .5 });
+show($('st1'), 23.3, 26.5, { from: 'translateX(-60px) scale(1)', to: 'translateX(0px) scale(1)' });
+track($('line'), [[23.8,{transform:'scaleY(0)',opacity:1}],[24.3,{transform:'scaleY(1)',opacity:1}],[26.15,{transform:'scaleY(1)',opacity:1}],[26.5,{transform:'scaleY(1)',opacity:0}]]);
+show($('st2'), 24.2, 26.5, { from: 'translateX(-60px) scale(1)', to: 'translateX(0px) scale(1)' });
+show($('nopay'), 25.0, 26.5, { from: 'translateY(20px) scale(1)' });
+
+// ---- Sahne 8: 26.5–30
+words($('h8'), 'Dijital dünyada yer almak için daha fazla gecikmeyin.', 26.75, .12, 30, { special: 'gecikmeyin.', specialId: 'gec' });
+track($('gec'), [[27.9,{transform:'scale(1)'}],[28.15,{transform:'scale(1.16)'}],[28.45,{transform:'scale(1)'}]], 'ease-in-out');
+show($('fwd'), 28.3, 30);
+show($('ask'), 28.75, 30);
+show($('sig'), 29.0, 30, { from: 'translateY(10px) scale(1)' });
+
+// ---- Sahne 2b: ÇÖZÜM, 7.6 → 14.2 (mutlak zaman). Önce inşa, sonra anahtar teslim yayın.
+ABS = true;
+const NA = 7.6, NB = 10.95, NE = 14.2;
+words($('n1'), 'Web sitenizi sıfırdan inşa ediyoruz.', NA, .13, NB);
+words($('n2'), 'Anahtar teslimi olarak yayına açıyoruz.', NB, .1, NE);
+['n1','n2'].forEach(id => [...$(id).children].forEach(sp => { const w = sp.textContent.trim(); if (['sıfırdan','Anahtar','teslimi'].includes(w)) sp.style.color = '#139ed5'; }));
+show($('brow'), NA + .3, NE, { from: 'translateY(140px) scale(.94)', i: .6, u: .3 });
+show($('building'), NA + .3, NB - .1, { from: 'translateY(-10px) scale(1)', i: .3, u: .2 });
+const bsOpt = { i: .45, u: .1, from: 'translateY(46px) scale(.96)' };
+show($('bs1'), 8.55, 99, bsOpt); show($('bs2'), 9.05, 99, bsOpt); show($('bs3'), 9.6, 99, bsOpt);
+const dom = 'defnelokantasi.com', urlt = $('urlt');
+[...dom].forEach((c, k) => { const sp = document.createElement('span'); sp.textContent = c; urlt.appendChild(sp); show(sp, 11.2 + k * .045, 99, { i: .02, from: 'translateY(0px) scale(1)' }); });
+show($('live'), 12.15, NE, { from: 'translateY(30px) scale(.6)', i: .4, u: .3 });
+track($('keyw'), [[12.0,{opacity:0,transform:'translateX(160px) translateY(-120px) rotate(40deg)'}],[12.45,{opacity:1,transform:'translateX(0px) translateY(10px) rotate(-26deg)',easing:'ease-out'}],[12.7,{opacity:1,transform:'translateX(0px) translateY(0px) rotate(-12deg)'}],[12.95,{opacity:1,transform:'translateX(0px) translateY(0px) rotate(-22deg)'}],[13.2,{opacity:1,transform:'translateX(0px) translateY(0px) rotate(-18deg)'}],[NE-.35,{opacity:1,transform:'translateX(0px) translateY(0px) rotate(-18deg)',easing:'ease-in'}],[NE,{opacity:0,transform:'translateX(0px) translateY(-30px) rotate(-18deg)'}]]);
+track($('ring'), [[12.4,{opacity:0,transform:'scale(1)'}],[12.45,{opacity:.9,transform:'scale(1)'}],[13.1,{opacity:0,transform:'scale(1.12)'}]]);
+// ---- Kapanış: logolu iletişim sayfası, 36.6 → 41.2
+const K = 30 + D;
+show($('ecLogo'), K + .35, 999, { from: 'translateY(30px) scale(.82)', i: .6 });
+show($('ecTag'), K + 1.0, 999, { from: 'translateY(30px) scale(1)', i: .5 });
+show($('ecBtn'), K + 1.7, 999, { from: 'translateY(30px) scale(.9)', i: .45 });
+show($('ecNum'), K + 2.0, 999, { from: 'translateY(30px) scale(.94)', i: .45 });
+show($('ecSig'), K + 2.3, 999, { from: 'translateY(10px) scale(1)', i: .4 });
+ABS = false;
+
+window.seek = t => { for (const a of anims) a.currentTime = t * 1000; };
+window.seek(0);
+}
+</script>
+</body>
+</html>
